@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contas cadastradas</title>
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      {{#if mensagem}}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          {{mensagem}}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+        </div>
+      {{/if}}
+
+      {{#if modoLogin}}
+        <section class="auth-card card border-0">
+          <div class="card-body p-4 p-md-5">
+            <div class="brand-mark mb-4" aria-hidden="true">C</div>
+            <p class="text-secondary mb-1">Gerencie suas contas</p>
+            <h1 class="h3 mb-4">Bem-vindo</h1>
+
+            <ul class="nav nav-pills nav-fill mb-4" id="authTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-panel" type="button" role="tab">Entrar</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-panel" type="button" role="tab">Criar conta</button>
+              </li>
+            </ul>
+
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="login-panel" role="tabpanel">
+                <form method="post" action="/login">
+                  <div class="mb-3">
+                    <label class="form-label" for="login-email">Gmail</label>
+                    <input class="form-control form-control-lg" id="login-email" type="email" name="gmail" autocomplete="email" required />
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="form-label" for="login-password">Senha</label>
+                    <input class="form-control form-control-lg password-input" id="login-password" type="password" name="senha" autocomplete="current-password" required />
+                    <div class="form-check mt-2">
+                      <input class="form-check-input toggle-password" type="checkbox" id="show-login-password" />
+                      <label class="form-check-label" for="show-login-password">Mostrar senha</label>
+                    </div>
+                  </div>
+
+                  <button class="btn btn-primary btn-lg w-100" type="submit">Entrar</button>
+                </form>
+              </div>
+
+              <div class="tab-pane fade" id="register-panel" role="tabpanel">
+                <form method="post" action="/salvar">
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label class="form-label" for="register-name">Nome</label>
+                      <input class="form-control" id="register-name" type="text" name="nome" autocomplete="name" required />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="register-email">Gmail</label>
+                      <input class="form-control" id="register-email" type="email" name="gmail" autocomplete="email" required />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="register-password">Senha</label>
+                      <input class="form-control password-input" id="register-password" type="password" name="senha" autocomplete="new-password" required />
+                      <div class="form-check mt-2">
+                        <input class="form-check-input toggle-password" type="checkbox" id="show-register-password" />
+                        <label class="form-check-label" for="show-register-password">Mostrar senha</label>
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <label class="form-label" for="register-age">Idade</label>
+                      <input class="form-control" id="register-age" type="number" name="idade" min="0" required />
+                    </div>
+                    <div class="col-sm-8">
+                      <label class="form-label" for="register-city">Cidade</label>
+                      <input class="form-control" id="register-city" type="text" name="cidade" autocomplete="address-level2" required />
+                    </div>
+                  </div>
+                  <button class="btn btn-primary btn-lg w-100 mt-4" type="submit">Criar conta</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      {{/if}}
+
+      {{#if modoConta}}
+        <section class="account-card card border-0">
+          <div class="card-body p-4 p-md-5">
+            <div class="d-flex align-items-start justify-content-between gap-3 mb-4">
+              <div>
+                <p class="text-uppercase text-secondary small fw-bold mb-1">Conta conectada</p>
+                <h1 class="h3 mb-0">{{contaLogada.nome}}</h1>
+              </div>
+              <form method="post" action="/logout">
+                <button class="btn btn-outline-secondary" type="submit">Sair</button>
+              </form>
+            </div>
+
+            <article class="account-panel">
+              <form method="post" action="/editar/{{indiceConta}}">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="edit-name">Nome</label>
+                    <input class="form-control" id="edit-name" type="text" name="nome" value="{{contaLogada.nome}}" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="edit-email">Gmail</label>
+                    <input class="form-control" id="edit-email" type="email" name="gmail" value="{{contaLogada.gmail}}" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="edit-password">Senha</label>
+                    <input class="form-control password-input" id="edit-password" type="password" name="senha" value="{{contaLogada.senha}}" required />
+                    <div class="form-check mt-2">
+                      <input class="form-check-input toggle-password" type="checkbox" id="show-edit-password" />
+                      <label class="form-check-label" for="show-edit-password">Mostrar senha</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-3">
+                    <label class="form-label" for="edit-age">Idade</label>
+                    <input class="form-control" id="edit-age" type="number" name="idade" value="{{contaLogada.idade}}" min="0" required />
+                  </div>
+                  <div class="col-sm-3">
+                    <label class="form-label" for="edit-city">Cidade</label>
+                    <input class="form-control" id="edit-city" type="text" name="cidade" value="{{contaLogada.cidade}}" required />
+                  </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                  <button class="btn btn-primary" type="submit">Salvar alterações</button>
+                </div>
+              </form>
+
+              <form class="mt-2" method="post" action="/excluir/{{indiceConta}}" onsubmit="return confirm('Excluir esta conta?')">
+                <button class="btn btn-danger" type="submit">Excluir conta</button>
+              </form>
+            </article>
+
+            <section class="mt-4">
+              <h2 class="h5 mb-3">Contas cadastradas</h2>
+              <div class="list-group">
+                {{#each pessoas}}
+                  <div class="list-group-item d-flex justify-content-between gap-3">
+                    <strong>{{this.nome}}</strong>
+                    <span class="text-secondary text-break">{{this.gmail}}</span>
+                  </div>
+                {{/each}}
+              </div>
+            </section>
+          </div>
+        </section>
+      {{/if}}
+    </main>
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.querySelectorAll('.toggle-password').forEach(function (checkbox) {
+        checkbox.addEventListener('change', function () {
+          const container = checkbox.closest('.tab-pane') || checkbox.closest('.account-panel') || checkbox.parentElement.parentElement;
+          const passwordInput = container.querySelector('.password-input');
+          if (passwordInput) passwordInput.type = checkbox.checked ? 'text' : 'password';
+        });
+      });
+    </script>
+  </body>
+</html>
